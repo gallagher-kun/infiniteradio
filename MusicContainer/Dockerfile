@@ -7,7 +7,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt update && apt install -y \
   python3.10 python3.10-venv python3.10-dev python3.10-distutils \
   build-essential cmake git curl wget \
-  libffi-dev libssl-dev libsndfile1 ffmpeg \
+  libffi-dev libssl-dev libsndfile1 ffmpeg libportaudio2 \
   && rm -rf /var/lib/apt/lists/*
 
 # Set up Python 3.10 as default
@@ -41,11 +41,6 @@ RUN pip uninstall -y tensorflow tf-nightly tensorflow-cpu tf-nightly-cpu \
 # Copy and run model setup script to pre-download models
 COPY setup_model.py .
 RUN python setup_model.py
-
-# TODO: put these eariler once I know they work
-# Install audio packages for sounddevice
-RUN apt update && apt install -y \
-    libportaudio2
 
 # Copy the Python scripts and init script
 COPY music_server.py music_server_pipe.py init_pipe.sh ./
